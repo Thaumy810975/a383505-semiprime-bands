@@ -1,0 +1,339 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Semiprime lower bounds for a binomial congruence},pdfauthor={Zhang Weizhi}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\Res}{Res}
+\title{Semiprime lower bounds for a binomial congruence}
+\author{Zhang Weizhi\\Capital Medical University}
+\date{3 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For OEIS A383505, a solution at modulus \(n\) is an integer \(k\ge0\)
+with \(\binom{nk}{k+1}\equiv-1\pmod n\).
+We show that for a positive-density set of primes \(p\), every
+solution at \(n=2p\) satisfies \(k\ge101p^2-1\).
+The proof reduces the first 101 intervals of candidates to
+low-degree polynomials over \(\mathbb F_p\). Finite certificates
+determine the joint Galois group of the 100 polynomials needed
+beyond the initial interval. The exact relative density of the
+prime set used in the bound is a product of derangement proportions.
+\end{abstract}
+
+\section{Problem and statement}
+
+For a positive integer \(n\), Jason Bard's OEIS entry A383505
+defines \(a(n)\) as the least integer \(k\ge0\) satisfying
+\(\binom{nk}{k+1}\equiv-1\pmod n\), with value \(-1\) if
+there is no solution~\cite{oeis}. We use the convention
+\(\binom{N}{M}=0\) for nonnegative integers \(M>N\).
+The entry records the necessary condition \(k\equiv-1\pmod n\)
+for \(n>1\) and several computed values for \(n=2p\).
+Previous notes give existence for prime-power moduli
+\cite{oddpowers,binarypowers}. Here we study necessary conditions
+at the composite modulus \(2p\) for odd primes \(p\).
+
+For each integer \(r\ge0\) define the monic polynomial
+\[
+ f_r(X)=(X+2)\prod_{j=1}^r(X-j)+2(-1)^r r!,
+\]
+with empty product 1. For \(1\le R\le100\), let
+\[
+ \mathcal P_R=\{p>\max(2,R): p\text{ is prime and }
+ f_r\text{ has no root in }\mathbb F_p\text{ for }1\le r\le R\}.
+\]
+Write \(D_d\) for the number of permutations of \(d\) letters
+with no fixed point.
+
+\begin{theorem}\label{thm:main}
+For every odd prime \(p\), a solution at \(n=2p\) has
+\(k\ge p(p+1)-1\). For \(1\le R\le100\) and
+\(p\in\mathcal P_R\), every such solution satisfies
+\[
+ k\ge 2p\left\lceil\frac{(R+1)p}{2}\right\rceil-1
+ \ge (R+1)p^2-1 .
+\]
+Moreover \(\mathcal P_R\) has relative natural density
+\[
+ \delta_R=\prod_{d=2}^{R+1}\frac{D_d}{d!}
+ =\prod_{d=2}^{R+1}\left(\sum_{j=0}^{d}\frac{(-1)^j}{j!}\right)
+\]
+among all primes. In particular, \(\delta_{100}\) is approximately
+\(4.656562131901\times10^{-44}\).
+\end{theorem}
+
+The density formula concerns \(\mathcal P_R\). The lower bound
+holds for all solutions, including vacuously when the solution set
+is empty.
+
+\section{The candidate intervals}
+
+Let \(n>1\) and suppose \(k\) is a solution. At \(k=0\) the
+coefficient is zero, so \(k\ge1\). Then \(nk\ge k+1\), and the
+identity from the factorial formula
+\[
+ (k+1)\binom{nk}{k+1}=nk\binom{nk-1}{k}
+\]
+implies \(-k-1\equiv0\pmod n\). For \(n=2p\) write
+\(k=2pc-1\) with \(c\ge1\).
+
+\begin{lemma}\label{lem:band}
+For an odd prime \(p\) and \(1\le c<p^2/2\), write
+\(2c=rp+s\) with \(0\le s<p\). At \(k=2pc-1\),
+\[
+ \binom{2pk}{k+1}+1\equiv
+ \frac{(-1)^r}{2r!} f_r(2s)\pmod p.
+\]
+If \(r=0\), the right-hand side is nonzero.
+\end{lemma}
+
+\begin{proof}
+Because \(k+1=2pc\), Lucas's theorem~\cite{granville}
+removes a zero base-\(p\) digit from both entries, giving
+\[
+ \binom{2pk}{k+1}\equiv \binom{4pc-2}{2c}\pmod p .
+\]
+The top entry is \(p(4c-1)+(p-2)\). A second application
+of Lucas's theorem gives
+\[
+ \binom{4pc-2}{2c}\equiv
+ \binom{p-2}{s}\binom{4c-1}{r}\pmod p .
+\]
+For \(0\le s<p\), the factorial denominator \(s!\) is
+invertible modulo \(p\), and the numerator is the product of
+\(-2,-3,\dots,-s-1\) modulo \(p\).
+Thus \(\binom{p-2}{s}\equiv(-1)^s(s+1)\), including
+\(s=p-1\) when both sides are zero. Because \(0\le r<p\),
+the factorial denominator \(r!\) is also invertible.
+Since \(4c-1=2rp+2s-1\),
+\[
+ \binom{4c-1}{r}\equiv\frac{\prod_{j=1}^r(2s-j)}{r!}\pmod p.
+\]
+The parity of \(2c=rp+s\) gives \((-1)^s=(-1)^r\).
+Combining the two products and adding 1 yields the formula.
+For \(r=0\), the right-hand side is \(s+2\), and the
+only possible root in \(0\le s<p\) is \(s=p-2\).
+This number is odd, whereas \(s=2c\) is even.
+\end{proof}
+
+At every odd prime \(p\), Lemma~\ref{lem:band} excludes \(2c<p\).
+For \(p\in\mathcal P_R\), if \(2c<(R+1)p\), then \(r\le R<p\),
+so that the lemma applies. Its last assertion excludes \(r=0\).
+For \(1\le r\le R\), a solution would give a root of \(f_r\).
+Thus \(2c\ge(R+1)p\). Substitution into \(k=2pc-1\) gives
+both bounds in Theorem~\ref{thm:main}.
+
+\section{Finite field certificates}
+
+The file \texttt{certificate.json} contains three factorization
+patterns for each \(2\le r\le100\), and the first pattern alone
+for \(r=1\). For \(d=r+1\), the patterns are a single factor
+of degree \(d\), degrees \((1,d-1)\), and exactly one degree
+2 with all other degrees odd. Each pattern is taken modulo a
+specified prime, and each reduction is squarefree. For example,
+the primes for the three patterns of \(f_3\) are \(5,17,13\),
+and the patterns are \((4),(1,3),(1,1,2)\), respectively.
+
+The certificate also gives 100 rows of a binary matrix, one
+for each of 100 odd primes \(q\). Write \(\Delta_r=\disc(f_r)\).
+All of these primes are coprime to every \(\Delta_r\).
+In column \(r\), the row for \(q\) records 0 for a square
+\(\Delta_r\bmod q\) and 1 for a nonsquare. The matrix has rank
+100 over \(\mathbb F_2\). If a product of some of the
+\(\Delta_r\) were a rational square, it would be an integer
+square, since it is an integer. At all the certificate primes
+its residue would then be a nonzero square. Multiplicativity
+of the quadratic character would make the sum of those
+columns zero. Full column rank excludes every nonempty such
+product.
+
+Here is the arithmetic behind the included checker. For a
+squarefree reduction \(f\) modulo \(q\), the polynomial
+\(X^{q^j}-X\) is the product of all monic irreducibles over
+\(\mathbb F_q\) of degrees dividing \(j\).
+Its roots are exactly the elements of \(\mathbb F_{q^j}\),
+and an irreducible of degree \(d\) has roots there exactly
+when \(d\mid j\). Hence, if \(b_d\) counts the factors
+of degree \(d\) of \(f\), then
+\[
+ \deg\gcd(f,X^{q^j}-X)=\sum_{d\mid j} d b_d.
+\]
+The checker increases \(j\), subtracts the known terms and
+divides by \(j\). If the remaining degree is positive but
+less than twice the next degree to test, all remaining factors
+have degree at least that next degree. There can then be only
+one remaining factor. Squarefreeness is checked by
+\(\gcd(f,f')=1\).
+
+For the matrix, the checker uses
+\(\Delta_r=(-1)^{d(d-1)/2}\Res(f_r,f_r')\) for monic \(f_r\).
+If \(u,v\) have degrees \(m,n>0\), \(b\) is the leading
+coefficient of \(v\), and \(w=u\bmod v\) is nonzero with
+degree \(h\), then
+\[
+ \Res(u,v)=(-1)^{mn}b^{m-h}\Res(v,w).
+\]
+Indeed \(u\) and \(w\) agree at each root of \(v\), and evaluation
+of the resultant as a product over those roots gives the
+formula. A zero remainder gives resultant zero, while a
+constant second argument \(b\) gives \(b^m\). The program then
+applies Euler's criterion for the square character and
+performs binary row reduction. A second implementation checks
+the matrix and the factorization patterns using FLINT's
+polynomial arithmetic.
+
+\section{Galois groups and density}
+
+\begin{lemma}\label{lem:galois}
+The compositum of the splitting fields of \(f_1,\ldots,f_R\)
+over \(\mathbb Q\) has Galois group
+\(\prod_{d=2}^{R+1} S_d\) for \(1\le R\le100\).
+Here each coordinate acts on the roots of its own polynomial.
+\end{lemma}
+
+\begin{proof}
+For each \(f_r\), the first certified reduction is irreducible.
+Since \(f_r\) is monic and integral, any factorization over
+\(\mathbb Q\) would give a monic integral factorization of
+the same degrees modulo that prime by Gauss's lemma.
+So the Galois group acts transitively on its \(d=r+1\)
+roots. It equals \(S_2\) when \(d=2\).
+
+For \(d\ge3\), the Frobenius factorization rule at the
+squarefree reductions~\cite{lenstra} gives an element
+with a fixed point and a cycle of length \(d-1\).
+The stabilizer of that fixed point acts transitively
+on the other roots. Conjugation and transitivity imply
+the same property for every point stabilizer, and so
+the group is transitive on ordered pairs of distinct roots.
+The third factorization has one cycle of length 2 and
+odd lengths otherwise. Raising its Frobenius element to
+the product of its odd lengths, with empty product 1,
+kills every odd cycle and preserves the transposition.
+Transitivity on ordered pairs now sends that transposition,
+by conjugation, to every transposition. These permutations
+generate \(S_d\).
+
+We prove the product statement by induction, starting
+with the single group \(S_2\). At step \(d\ge3\), let \(K\)
+be the splitting field with group \(S_d\), and let \(L\)
+be the compositum of the earlier fields with group
+\(\prod_{j=2}^{d-1}S_j\). The intersection \(E=K\cap L\)
+is Galois over \(\mathbb Q\), and its group is a quotient of
+both groups by restriction. We show that any nontrivial
+common quotient has a quotient of order two.
+
+For \(d=3,4\), \(S_d\) is solvable. This follows from
+the normal chains through \(A_3\) for \(S_3\), and through
+\(A_4\) and the Klein four group for \(S_4\), whose
+successive quotients are abelian. A nontrivial solvable
+group has nontrivial abelianization, since otherwise
+its commutator series could not reach the identity.
+Every abelian quotient of \(S_d\) has order at most two:
+the transpositions generate it and all have the same image,
+of order at most two. These facts give a quotient of
+order two in this case.
+
+For \(d\ge5\), simplicity of \(A_d\) implies that every
+nontrivial normal subgroup of \(S_d\) contains \(A_d\).
+Indeed its intersection with \(A_d\) is trivial or all of
+\(A_d\). In the trivial case the sign map is injective
+on that subgroup, whose order is then at most two.
+A normal subgroup of order two is central, since each
+conjugation fixes its only nonidentity element.
+The center of \(S_d\) is trivial for \(d\ge3\): a
+central permutation fixes every unordered pair
+because it commutes with its transposition, and
+intersecting pairs recovers every point.
+Thus the only nontrivial proper quotient is of order two.
+A surjection from \(\prod_{j<d}S_j\) to \(S_d\)
+is impossible. Each factor would have a normal image
+of order at most \(j!\le(d-1)!<|A_d|\), so every image
+would be trivial. This establishes the claimed property
+of common quotients also for \(d\ge5\).
+
+If \(E\ne\mathbb Q\), the quotient of order two would
+give a quadratic field in both \(K\) and \(L\).
+The unique quadratic subfield of \(K\) is
+\(\mathbb Q(\sqrt{\Delta_{d-1}})\). Uniqueness follows
+from the description of abelian quotients, and
+identification follows because the product of pairwise
+root differences changes by the sign of a permutation
+and squares to the discriminant.
+For \(L\), any homomorphism from its product group onto
+the group of order two is a product of sign maps
+on a nonempty set of factors, by restriction to each
+factor. The corresponding quadratic field is generated
+by the product of their discriminant square roots,
+which transforms by that character. Equality with
+the quadratic field from \(K\) would make
+\(\Delta_{d-1}\) times the selected earlier discriminants
+a rational square. This contradicts the certified
+independence of the square classes. Hence \(E=\mathbb Q\).
+For finite Galois extensions, trivial intersection makes
+the restriction map from \(\Gal(KL/\mathbb Q)\)
+onto the product an isomorphism, by the degree formula
+\([KL:L]=[K:K\cap L]\). This completes the induction.
+\end{proof}
+
+Remove the finitely many primes dividing the discriminants.
+For each remaining prime, the reduction of \(f_r\) has
+a linear factor exactly when the Frobenius permutation
+has a fixed point on its roots. By Lemma~\ref{lem:galois},
+the condition defining \(\mathcal P_R\) is therefore
+the union of conjugacy classes whose every coordinate
+has no fixed point. Chebotarev's density theorem
+\cite{lenstra} gives the ratio of the size of that subset
+to the order of the Galois group. The product description
+gives \(\prod_{d=2}^{R+1}D_d/d!\).
+Excluding finitely many primes does not change relative
+natural density. Inclusion--exclusion on the \(d\)
+events that a point is fixed gives
+\(D_d=\sum_{j=0}^{d}(-1)^j\binom{d}{j}(d-j)!\).
+The ratio is strictly positive because a \(d\)-cycle
+has no fixed point for \(d\ge2\).
+This proves the density statement of Theorem~\ref{thm:main}.
+
+\section{Reproducibility and acknowledgments}
+
+Run \texttt{python3 verify.py} to check the factorization
+and square-class certificates and compute the density.
+Run \texttt{python3 verify\_lucas.py} to compare the
+interval formula with the original binomial residues
+on 108,124 candidates, including exact integer
+coefficients at small parameters. The optional
+\texttt{verify\_independent.py} reruns the finite-field
+certificate with \texttt{python-flint}.
+
+Zhang Weizhi directed the investigation. OpenAI Codex
+derived the arguments, wrote and ran the verification code,
+and drafted the materials. The proof and certificate are
+provided for independent review. No independent human review
+has been recorded.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} J.~Bard, OEIS sequence A383505 (2025).
+\href{https://oeis.org/A383505}{Sequence entry}.
+\bibitem{oddpowers} W.~Zhang, \emph{Prime-power cases of a binomial
+congruence in OEIS A383505} (2026).
+\href{https://github.com/Thaumy810975/binomial-minus-one-prime-powers}{Repository}.
+\bibitem{binarypowers} W.~Zhang, \emph{Binary prime-power cases of
+OEIS A383505} (2026).
+\href{https://github.com/Thaumy810975/a383505-binary-prime-powers}{Repository}.
+\bibitem{granville} A.~Granville, \emph{Arithmetic properties of
+binomial coefficients I: Binomial coefficients modulo prime powers}.
+\href{https://www.cecm.sfu.ca/organics/papers/granville/paper/binomial/html/binomial.html}{Author's text}.
+\bibitem{lenstra} H.~W. Lenstra, Jr., \emph{The Chebotarev density
+theorem}, Fact 2.1 and Theorem 3.1.
+\href{https://websites.math.leidenuniv.nl/algebra/Lenstra-Chebotarev.pdf}{Author's notes}.
+\end{thebibliography}
+\end{document}
